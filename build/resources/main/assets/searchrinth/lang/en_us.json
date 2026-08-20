@@ -1,0 +1,27 @@
+{
+  "key.categories.searchrinth": "SearchRinth",
+  "key.searchrinth.open": "Open mod search",
+
+  "searchrinth.screen.title": "SearchRinth — Modrinth mod browser",
+  "searchrinth.search.hint": "Mod name...",
+  "searchrinth.search.button": "Search",
+  "searchrinth.state.idle": "Type a query and press Search",
+  "searchrinth.state.searching": "Searching...",
+  "searchrinth.state.empty": "Nothing found for 1.20.1 / Forge",
+  "searchrinth.state.error": "Network error: %s",
+  "searchrinth.entry.downloads": "%s downloads",
+  "searchrinth.button.download": "Download",
+  "searchrinth.button.installed": "Installed",
+  "searchrinth.status.resolving": "Resolving version...",
+  "searchrinth.status.downloading": "Downloading %s%%",
+  "searchrinth.status.verifying": "Verifying file...",
+  "searchrinth.status.done": "Done",
+  "searchrinth.status.failed": "Failed: %s",
+  "searchrinth.status.no_version": "No 1.20.1 / Forge build",
+  "searchrinth.restart.button": "Restart Minecraft",
+  "searchrinth.restart.title": "Restart Minecraft?",
+  "searchrinth.restart.body": "Mods installed: %s. Changes apply only after a restart.",
+  "searchrinth.restart.confirm": "Restart",
+  "searchrinth.restart.cancel": "Later",
+  "searchrinth.restart.unsupported": "Auto-restart unavailable: could not determine the launch command. Close the game and start it from your launcher."
+}

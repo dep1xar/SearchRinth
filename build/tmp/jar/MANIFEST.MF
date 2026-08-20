@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Specification-Title: searchrinth
+Specification-Vendor: dep1xar
+Specification-Version: 1
+Implementation-Title: SearchRinth
+Implementation-Version: 1.0.0
+Implementation-Vendor: dep1xar
+

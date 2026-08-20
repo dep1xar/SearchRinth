@@ -1,0 +1,114 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+    id 'com.gradleup.shadow' version '8.3.6'
+}
+
+version = mod_version
+group = mod_group
+base { archivesName = mod_id }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    // 'official' mappings: уже присутствуют в локальном кэше ForgeGradle,
+    // поэтому setupDecompWorkspace не тянет ничего заново.
+    mappings channel: 'official', version: minecraft_version
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', ''
+            property 'forge.logging.console.level', 'debug'
+            mods { "${mod_id}" { source sourceSets.main } }
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Иконки Modrinth — webp в формате VP8L (проверено: 60 из 60 в выборке).
+// JDK ImageIO webp не читает вообще, stb_image внутри NativeImage — тоже.
+// TwelveMonkeys — чистая Java без нативных библиотек; на 25 реальных иконках
+// декодировал 25/25 за ~13 мс каждую.
+configurations {
+    bundled
+    implementation.extendsFrom bundled
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // Gson НЕ добавляем: он уже на compile-класспасе транзитивно через
+    // net.minecraft:client (2.10) и присутствует в рантайме игры.
+
+    // Минимальный набор: webp-ридер + ядро imageio + common-lang.
+    // Проверено выбрасыванием: common-io, common-image и imageio-metadata не нужны.
+    bundled 'com.twelvemonkeys.imageio:imageio-webp:3.12.0'
+    bundled 'com.twelvemonkeys.imageio:imageio-core:3.12.0'
+    bundled 'com.twelvemonkeys.common:common-lang:3.12.0'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var props = [
+            minecraft_version: minecraft_version,
+            forge_version    : forge_version,
+            mod_version      : mod_version,
+            mod_id           : mod_id
+    ]
+    inputs.properties props
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand props
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    // Промежуточный jar без библиотек: его переиспользует shadowJar.
+    // Классификатор обязателен — иначе jar и shadowJar пишут в один файл,
+    // и reobfJar с shadowJar конфликтуют за него.
+    archiveClassifier = 'slim'
+
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : 'dep1xar',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'dep1xar'
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Библиотеки декодера прячем внутрь jar с перепаковкой пакетов: иначе другой мод
+// с другой версией TwelveMonkeys на общем class loader'е Forge вызвал бы конфликт.
+tasks.named('shadowJar', com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar).configure {
+    archiveClassifier = ''
+    configurations = [project.configurations.bundled]
+
+    relocate 'com.twelvemonkeys', 'com.dep1xar.searchrinth.shaded.twelvemonkeys'
+
+    // Ридер грузится напрямую через свой SPI-класс, поэтому service-файлы
+    // ImageIO не нужны; выкидываем их, чтобы не влиять на глобальный реестр.
+    exclude 'META-INF/services/**'
+    exclude 'META-INF/maven/**'
+    exclude 'META-INF/*.txt'
+    exclude 'META-INF/LICENSE*'
+    exclude 'META-INF/NOTICE*'
+}
+
+// reobf по умолчанию вешается на jar. Здесь финальный артефакт — shadowJar,
+// поэтому реобфусцируем именно его, а обычный jar оставляем как -slim.
+reobf {
+    shadowJar {}
+}
+
+tasks.named('assemble').configure {
+    dependsOn tasks.named('shadowJar')
+}

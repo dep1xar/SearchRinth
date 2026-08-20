@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://github.com/dep1xar/SearchRinth/issues"
+
+[[mods]]
+    modId="searchrinth"
+    version="1.0.0"
+    displayName="SearchRinth"
+    logoFile="searchrinth_logo.png"
+    authors="dep1xar"
+    displayURL="https://github.com/dep1xar/SearchRinth"
+    description='''
+        Поиск и установка модов с Modrinth прямо из игры.
+        Открывается по клавише (Настройки -> Управление -> SearchRinth):
+        выдача отфильтрована по 1.20.1 + Forge, файл проверяется по SHA-1
+        и попадает в папку mods, после чего мод предлагает перезапуск.
+    '''
+
+[[dependencies.searchrinth]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.searchrinth]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="CLIENT"

@@ -1,0 +1,27 @@
+{
+  "key.categories.searchrinth": "SearchRinth",
+  "key.searchrinth.open": "Открыть поиск модов",
+
+  "searchrinth.screen.title": "SearchRinth — поиск модов Modrinth",
+  "searchrinth.search.hint": "Название мода...",
+  "searchrinth.search.button": "Искать",
+  "searchrinth.state.idle": "Введите запрос и нажмите Искать",
+  "searchrinth.state.searching": "Поиск...",
+  "searchrinth.state.empty": "Ничего не найдено для 1.20.1 / Forge",
+  "searchrinth.state.error": "Ошибка сети: %s",
+  "searchrinth.entry.downloads": "%s загрузок",
+  "searchrinth.button.download": "Скачать",
+  "searchrinth.button.installed": "Установлено",
+  "searchrinth.status.resolving": "Получение версии...",
+  "searchrinth.status.downloading": "Загрузка %s%%",
+  "searchrinth.status.verifying": "Проверка файла...",
+  "searchrinth.status.done": "Готово",
+  "searchrinth.status.failed": "Сбой: %s",
+  "searchrinth.status.no_version": "Нет версии для 1.20.1 / Forge",
+  "searchrinth.restart.button": "Перезапустить Minecraft",
+  "searchrinth.restart.title": "Перезапустить Minecraft?",
+  "searchrinth.restart.body": "Установлено модов: %s. Изменения применятся только после перезапуска.",
+  "searchrinth.restart.confirm": "Перезапустить",
+  "searchrinth.restart.cancel": "Позже",
+  "searchrinth.restart.unsupported": "Автоперезапуск недоступен: не удалось определить команду запуска. Закройте игру и запустите её через лаунчер."
+}
